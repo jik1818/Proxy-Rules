@@ -57,7 +57,8 @@ DOMAIN-SUFFIX,mapbox.com
 DOMAIN-SUFFIX,imagedelivery.net
 DOMAIN-SUFFIX,cloudflareregistrar.com
 
-# Grok Muse AI（PROXY）
+# Grok Muse Sakana AI（PROXY）
+DOMAIN-KEYWORD,sakana
 DOMAIN-SUFFIX,grok.com
 DOMAIN-SUFFIX,grokusercontent.com
 DOMAIN-SUFFIX,chronosphere.io
@@ -72,6 +73,7 @@ DOMAIN-SUFFIX,museai.com
 DOMAIN-SUFFIX,runtimewire.com
 DOMAIN-SUFFIX,meta-ohttp-config-prod.fastly-edge.com
 DOMAIN-SUFFIX,meta-ohttp-relay-prod.fastly-edge.com
+
 
 # Pornhub AV（PROXY）
 DOMAIN-KEYWORD,pornhub
