@@ -92,6 +92,7 @@ DOMAIN-SUFFIX,boxcloud.com
 
 # 自定义代理与工具（PROXY）
 DOMAIN-SUFFIX,data.hismarttv.us.to
+DOMAIN-SUFFIX,ipinfo.io
 DOMAIN-SUFFIX,nsloon.com
 DOMAIN-SUFFIX,nsloon.app
 DOMAIN-SUFFIX,kelee.one
@@ -168,7 +169,7 @@ DOMAIN-SUFFIX,t.im
 DOMAIN-SUFFIX,er-api.com
 DOMAIN-SUFFIX,ajay.app
 DOMAIN-SUFFIX,returnyoutubedislikeapi.com
-DOMAIN-SUFFIX,ipinfo.io
+
 
 
 
