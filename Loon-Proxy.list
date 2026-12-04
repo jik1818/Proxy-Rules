@@ -73,16 +73,6 @@ DOMAIN-SUFFIX,runtimewire.com
 DOMAIN-SUFFIX,meta-ohttp-config-prod.fastly-edge.com
 DOMAIN-SUFFIX,meta-ohttp-relay-prod.fastly-edge.com
 
-# Pornhub AV（PROXY）
-DOMAIN-KEYWORD,pornhub
-DOMAIN-SUFFIX,pornhub.com
-DOMAIN-SUFFIX,phncdn.com
-
-# 法国广播电台（PROXY）
-DOMAIN-SUFFIX,rfi.my
-DOMAIN-SUFFIX,rfi.fr
-DOMAIN-SUFFIX,akamaized.net
-
 # Box网盘代理（PROXY）
 DOMAIN-SUFFIX,box.com
 DOMAIN-SUFFIX,box.net
