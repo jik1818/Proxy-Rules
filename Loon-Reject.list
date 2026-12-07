@@ -32,6 +32,7 @@ DOMAIN-SUFFIX,v21c.com
 
 # 第三方跟踪拦截（REJECT）
 DOMAIN-SUFFIX,ip.sb
+DOMAIN-SUFFIX,ip-api.com
 DOMAIN-SUFFIX,bvmlt.top
 DOMAIN-SUFFIX,greylabeldelivery.com
 DOMAIN-SUFFIX,pa-cd.com
