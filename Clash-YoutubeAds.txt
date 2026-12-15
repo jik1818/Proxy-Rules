@@ -1,7 +1,12 @@
 #!name=YouTube 去广告（Clash 版）
 #!desc=Clash 模組語法版：QUIC 攔截 + 重寫 + 腳本去廣告與界面優化，參數可在模組設定裡改
-#!arguments=blockUpload:true,blockImmersive:true,blockShorts:false,captionLang:off,debug:false
-#!arguments-desc=blockUpload=屏蔽上傳按鈕，blockImmersive=屏蔽選段按鈕，blockShorts=屏蔽 Shorts 按鈕，captionLang=字幕翻譯語言（off 關閉），debug=調試模式
+
+[Argument]
+blockUpload = switch, true, tag=屏蔽上传按钮, desc=是否屏蔽上传按钮
+blockImmersive = switch, true, tag=屏蔽选段按钮, desc=是否屏蔽选段按钮
+blockShorts = switch, false, tag=屏蔽Shorts按钮, desc=是否屏蔽Shorts按钮
+captionLang = input, "off", tag=字幕翻译语言, desc=语言代码填入 off 关闭翻译
+debug = switch, false, tag=启用调试模式, desc=是否启用调试模式输出更多日志
 
 [Rule]
 # 攔截 QUIC 強制走 TCP/HTTPS
