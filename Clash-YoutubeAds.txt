@@ -1,0 +1,32 @@
+#!name=YouTube 去广告（Clash 版）
+#!desc=Clash 模組語法版：QUIC 攔截 + 重寫 + 腳本去廣告與界面優化，參數可在模組設定裡改
+#!arguments=blockUpload:true,blockImmersive:true,blockShorts:false,captionLang:off,debug:false
+#!arguments-desc=blockUpload=屏蔽上傳按鈕，blockImmersive=屏蔽選段按鈕，blockShorts=屏蔽 Shorts 按鈕，captionLang=字幕翻譯語言（off 關閉），debug=調試模式
+
+[Rule]
+# 攔截 QUIC 強制走 TCP/HTTPS
+AND,((DOMAIN-SUFFIX,youtube.com),(PROTOCOL,QUIC)),REJECT-DROP
+AND,((DOMAIN-SUFFIX,googlevideo.com),(PROTOCOL,QUIC)),REJECT-DROP
+AND,((DOMAIN-SUFFIX,ggpht.com),(PROTOCOL,QUIC)),REJECT-DROP
+AND,((DOMAIN-SUFFIX,ytimg.com),(PROTOCOL,QUIC)),REJECT-DROP
+AND,((DOMAIN-SUFFIX,gstatic.com),(PROTOCOL,QUIC)),REJECT-DROP
+AND,((DOMAIN-SUFFIX,googleusercontent.com),(PROTOCOL,QUIC)),REJECT-DROP
+AND,((DOMAIN-SUFFIX,suggestqueries.google.com),(PROTOCOL,QUIC)),REJECT-DROP
+AND,((DOMAIN-SUFFIX,youtubei.googleapis.com),(PROTOCOL,QUIC)),REJECT-DROP
+
+[URL Rewrite]
+# 廣告統計接口攔截
+^https?:\/\/(www|s)\.youtube\.com\/api\/stats\/ads - reject-drop
+^https?:\/\/(www|s)\.youtube\.com\/(pagead|ptracking) - reject-drop
+^https?:\/\/s\.youtube\.com\/api\/stats\/qoe\?adcontext - reject-drop
+^https?:\/\/[\w-]+\.googlevideo\.com\/(?!(dclk_video_ads|videoplayback\?)).+&oad - reject-drop
+# 移除畫質限制參數
+^https?:\/\/[\w-]+\.googlevideo\.com\/(?!dclk_video_ads).+?&ctier=L - reject-drop
+
+[Script]
+YouTube去广告-响应 = type=http-response, pattern=^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/(browse|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|get_watch|log_event|config), requires-body=true, binary-body-mode=true, timeout=30, script-path=https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.response.js, argument=blockUpload={{{blockUpload}}}&blockImmersive={{{blockImmersive}}}&blockShorts={{{blockShorts}}}&captionLang={{{captionLang}}}&debug={{{debug}}}
+YouTube去广告-请求 = type=http-request, pattern=^https?:\/\/[\w-]+\.googlevideo\.com\/initplayback.+&ack.*, requires-body=true, binary-body-mode=true, script-path=https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.request.js
+YouTube去广告-日志 = type=http-request, pattern=^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/log_event, requires-body=true, binary-body-mode=true, script-path=https://raw.githubusercontent.com/Maasea/sgmodule/master/Script/Youtube/youtube.request.js
+
+[MITM]
+hostname = %APPEND% *.googlevideo.com, youtubei.googleapis.com, www.youtube.com, s.youtube.com
