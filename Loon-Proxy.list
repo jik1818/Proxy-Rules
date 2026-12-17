@@ -10,6 +10,18 @@ DOMAIN-SUFFIX,mzstatic.com
 DOMAIN-SUFFIX,aaplimg.com
 DOMAIN-SUFFIX,ampaeservices.com
 
+# Telegram 代理（PROXY）
+DOMAIN-KEYWORD,telegram
+DOMAIN-SUFFIX,graph.org
+DOMAIN-SUFFIX,legra.ph
+DOMAIN-SUFFIX,telesco.pe
+DOMAIN-SUFFIX,telegram-cdn.org
+DOMAIN-SUFFIX,tg.dev
+DOMAIN-SUFFIX,contest.com
+DOMAIN-SUFFIX,stel.com
+DOMAIN-SUFFIX,comments.app
+DOMAIN-SUFFIX,quiz.directory
+
 # 全球主流 CA 机构 OCSP 明文代理（PROXY）
 DOMAIN-SUFFIX,ocsp.apple.com
 DOMAIN-SUFFIX,ocsp2.apple.com
@@ -132,13 +144,4 @@ DOMAIN-SUFFIX,returnyoutubedislikeapi.com
 DOMAIN-SUFFIX,ipwho.is
 DOMAIN-SUFFIX,temuseller.kdns.fr
 
-# Telegram 邊角域名（gfw 名單未收錄，2026-12-17 補）
-DOMAIN-SUFFIX,graph.org
-DOMAIN-SUFFIX,legra.ph
-DOMAIN-SUFFIX,telesco.pe
-DOMAIN-SUFFIX,telegram-cdn.org
-DOMAIN-SUFFIX,tg.dev
-DOMAIN-SUFFIX,contest.com
-DOMAIN-SUFFIX,stel.com
-DOMAIN-SUFFIX,comments.app
-DOMAIN-SUFFIX,quiz.directory
+
