@@ -1,0 +1,177 @@
+# 自定义代理规则 PROXY（Clash 专用，classical yaml；与 Loon 版内容同步）
+payload:
+
+  # Apple 代理 (PROXY)
+  - DOMAIN-SUFFIX,apple.com
+  - DOMAIN-SUFFIX,itunes.com
+  - DOMAIN-SUFFIX,icloud.com
+  - DOMAIN-SUFFIX,icloud-content.com
+  - DOMAIN-SUFFIX,cdn-apple.com
+  - DOMAIN-SUFFIX,mzstatic.com
+  - DOMAIN-SUFFIX,aaplimg.com
+  - DOMAIN-SUFFIX,ampaeservices.com
+
+  # Apple IP 段（2026-12-17 自 dler-io/Rules 搬入备份；APNs courier 域名仍由直连名单在前处理）
+  - IP-CIDR,17.0.0.0/8,no-resolve
+  - IP-CIDR,63.92.224.0/19,no-resolve
+  - IP-CIDR,65.199.22.0/23,no-resolve
+  - IP-CIDR,139.178.128.0/18,no-resolve
+  - IP-CIDR,144.178.0.0/19,no-resolve
+  - IP-CIDR,144.178.36.0/22,no-resolve
+  - IP-CIDR,144.178.48.0/20,no-resolve
+  - IP-CIDR,192.35.50.0/24,no-resolve
+  - IP-CIDR,198.183.17.0/24,no-resolve
+  - IP-CIDR,205.180.175.0/24,no-resolve
+
+  # Telegram 代理 (PROXY)
+  - DOMAIN-KEYWORD,telegram
+  - DOMAIN-SUFFIX,graph.org
+  - DOMAIN-SUFFIX,legra.ph
+  - DOMAIN-SUFFIX,telesco.pe
+  - DOMAIN-SUFFIX,telegram-cdn.org
+  - DOMAIN-SUFFIX,tg.dev
+  - DOMAIN-SUFFIX,contest.com
+  - DOMAIN-SUFFIX,stel.com
+  - DOMAIN-SUFFIX,comments.app
+  - DOMAIN-SUFFIX,quiz.directory
+
+  # Telegram IP 段（2026-12-17 自 dler-io/Rules 搬入备份）
+  - IP-CIDR,5.28.195.1/32,no-resolve
+  - IP-CIDR,5.28.195.2/32,no-resolve
+  - IP-CIDR,91.105.192.0/23,no-resolve
+  - IP-CIDR,91.108.4.0/22,no-resolve
+  - IP-CIDR,91.108.8.0/21,no-resolve
+  - IP-CIDR,91.108.16.0/21,no-resolve
+  - IP-CIDR,91.108.56.0/22,no-resolve
+  - IP-CIDR,95.161.64.0/20,no-resolve
+  - IP-CIDR,139.59.210.98/32,no-resolve
+  - IP-CIDR,149.154.160.0/20,no-resolve
+  - IP-CIDR,185.76.151.0/24,no-resolve
+  - IP-CIDR,196.55.216.167/32,no-resolve
+  - IP-CIDR6,2001:67c:4e8::/48,no-resolve
+  - IP-CIDR6,2001:b28:f23c::/48,no-resolve
+  - IP-CIDR6,2001:b28:f23d::/48,no-resolve
+  - IP-CIDR6,2001:b28:f23f::/48,no-resolve
+  - IP-CIDR6,2a0a:f280::/32,no-resolve
+
+  # 全球主流 CA 机构 OCSP 明文代理 (PROXY)
+  - DOMAIN-SUFFIX,ocsp.apple.com
+  - DOMAIN-SUFFIX,ocsp2.apple.com
+  - DOMAIN-SUFFIX,ocsp2.g.aaplimg.com
+  - DOMAIN-SUFFIX,usertrust.com
+  - DOMAIN-SUFFIX,digicert.com
+  - DOMAIN-SUFFIX,comodoca.com
+  - DOMAIN-SUFFIX,sectigo.com
+  - DOMAIN-SUFFIX,lencr.org
+  - DOMAIN-SUFFIX,identrust.com
+  - DOMAIN-SUFFIX,digitalcertvalidation.com
+  - DOMAIN-SUFFIX,rapidssl.com
+  - DOMAIN-SUFFIX,amazontrust.com
+  - DOMAIN-SUFFIX,quovadisglobal.com
+  - DOMAIN-SUFFIX,globalsign.com
+  - DOMAIN-SUFFIX,trust-provider.com
+  - DOMAIN-SUFFIX,pki.goog
+  - DOMAIN-SUFFIX,symcd.com
+  - DOMAIN-SUFFIX,ssl.com
+
+  # Cloudflare 代理 (PROXY)
+  - DOMAIN-SUFFIX,cloudflare.com
+  - DOMAIN-SUFFIX,cloudflare-dns.com
+  - DOMAIN-SUFFIX,cloudflareclient.com
+  - DOMAIN-SUFFIX,cloudflarestream.com
+  - DOMAIN-SUFFIX,onetrust.com
+  - DOMAIN-SUFFIX,todaitlo.com
+  - DOMAIN-SUFFIX,pages.dev
+  - DOMAIN-SUFFIX,cloudflare.dev
+  - DOMAIN-SUFFIX,appcenter.ms
+  - DOMAIN-SUFFIX,braintree-api.com
+  - DOMAIN-SUFFIX,paypal.com
+  - DOMAIN-SUFFIX,paypalobjects.com
+  - DOMAIN-SUFFIX,flarestatus.com
+  - DOMAIN-SUFFIX,mapbox.com
+  - DOMAIN-SUFFIX,imagedelivery.net
+  - DOMAIN-SUFFIX,cloudflareregistrar.com
+
+  # Grok Muse AI (PROXY)
+  - DOMAIN-SUFFIX,grok.com
+  - DOMAIN-SUFFIX,grokusercontent.com
+  - DOMAIN-SUFFIX,chronosphere.io
+  - DOMAIN-SUFFIX,grok.me
+  - DOMAIN-SUFFIX,xai.com
+  - DOMAIN-SUFFIX,x.ai
+  - DOMAIN-SUFFIX,eu.org
+  - DOMAIN-SUFFIX,meta.ai
+  - DOMAIN-SUFFIX,muse.ai
+  - DOMAIN-SUFFIX,metaaivm.com
+  - DOMAIN-SUFFIX,museai.com
+  - DOMAIN-SUFFIX,runtimewire.com
+  - DOMAIN-SUFFIX,meta-ohttp-config-prod.fastly-edge.com
+  - DOMAIN-SUFFIX,meta-ohttp-relay-prod.fastly-edge.com
+
+  # Box 网盘代理 (PROXY)
+  - DOMAIN-SUFFIX,box.com
+  - DOMAIN-SUFFIX,box.net
+  - DOMAIN-SUFFIX,boxcdn.net
+  - DOMAIN-SUFFIX,segment-box.com
+  - DOMAIN-SUFFIX,boxcloud.com
+
+  # 自定义代理与工具 (PROXY)
+  - DOMAIN-SUFFIX,data.hismarttv.us.to
+  - DOMAIN-SUFFIX,dav.hismarttv.us.to
+  - DOMAIN-SUFFIX,ipinfo.io
+  - DOMAIN-SUFFIX,nsloon.com
+  - DOMAIN-SUFFIX,nsloon.app
+  - DOMAIN-SUFFIX,kelee.one
+  - DOMAIN-SUFFIX,quantumult.app
+  - DOMAIN-SUFFIX,clash.md
+  - DOMAIN-SUFFIX,gitlab.com
+  - DOMAIN-SUFFIX,goo.gle
+  - DOMAIN-KEYWORD,yahoo
+  - DOMAIN-KEYWORD,google
+  - DOMAIN-KEYWORD,proton
+  - DOMAIN-KEYWORD,adguard
+  - DOMAIN-KEYWORD,manus
+  - DOMAIN-SUFFIX,cloudshell.dev
+  - DOMAIN-SUFFIX,adtidy.org
+  - DOMAIN-SUFFIX,emailimagecdnuyi.com
+  - DOMAIN-SUFFIX,nplayer.com
+  - DOMAIN-SUFFIX,now.cc
+  - DOMAIN-SUFFIX,prismic.io
+  - DOMAIN-SUFFIX,cloudns.net
+  - DOMAIN-SUFFIX,fanboy.co.nz
+  - DOMAIN-SUFFIX,yoyo.org
+  - DOMAIN-SUFFIX,chargebee.com
+  - DOMAIN-SUFFIX,aolcdn.com
+  - DOMAIN-SUFFIX,revenuecat.com
+  - DOMAIN-SUFFIX,vuejs.org
+  - DOMAIN-SUFFIX,assetsconfigcdn.org
+  - DOMAIN-SUFFIX,dlvr.it
+  - DOMAIN-SUFFIX,trakt.tv
+  - DOMAIN-SUFFIX,qonversion.io
+  - DOMAIN-SUFFIX,omdbapi.com
+  - DOMAIN-SUFFIX,cookielaw.org
+  - DOMAIN-SUFFIX,epochbase.com
+  - DOMAIN-SUFFIX,epoch.cloud
+  - DOMAIN-SUFFIX,cloudokyo.cloud
+  - DOMAIN-SUFFIX,infomaniak.ch
+  - DOMAIN-SUFFIX,disquscdn.com
+  - DOMAIN-SUFFIX,revma.com
+  - DOMAIN-SUFFIX,yimg.com
+  - DOMAIN-SUFFIX,trib.al
+  - DOMAIN-SUFFIX,youplay-app.com
+  - DOMAIN-SUFFIX,fncstatic.com
+  - DOMAIN-SUFFIX,nanojet.app
+  - DOMAIN-SUFFIX,liveperson.net
+  - DOMAIN-SUFFIX,lpsnmedia.net
+  - DOMAIN-SUFFIX,arcpublishing.com
+  - DOMAIN-SUFFIX,browserleaks.org
+  - DOMAIN-SUFFIX,browserleaks.net
+  - DOMAIN-SUFFIX,browserleaks.com
+  - DOMAIN-SUFFIX,ourl.co
+  - DOMAIN-SUFFIX,zlib.bz
+  - DOMAIN-SUFFIX,t.im
+  - DOMAIN-SUFFIX,er-api.com
+  - DOMAIN-SUFFIX,ajay.app
+  - DOMAIN-SUFFIX,returnyoutubedislikeapi.com
+  - DOMAIN-SUFFIX,ipwho.is
+  - DOMAIN-SUFFIX,temuseller.kdns.fr

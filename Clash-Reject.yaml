@@ -1,0 +1,51 @@
+# 拦截规则 REJECT（Clash 专用，classical yaml；与 Loon 版内容同步）
+payload:
+
+  # Apple 调用阿里云证书 明文泄露 证书
+  - DOMAIN-KEYWORD,digicert.cn
+  - DOMAIN-SUFFIX,digicert.cn
+
+  # 泰隆银行 拦截 (REJECT)
+  - DOMAIN-SUFFIX,jpush.cn
+
+  # Google 微软 广告与跟踪拦截 (REJECT)
+  - DOMAIN-KEYWORD,doubleclick
+  - DOMAIN-KEYWORD,pixel-tracker-prod
+  - DOMAIN-SUFFIX,googlesyndication.com
+  - DOMAIN-SUFFIX,google-analytics.com
+  - DOMAIN-SUFFIX,app-analytics-services.com
+
+  # 阿里系拦截 (REJECT)
+  - DOMAIN-SUFFIX,atoken.m.taobao.com
+  - DOMAIN-SUFFIX,tdum.alibaba.com
+
+  # 喜马拉雅电台 跟踪拦截 (REJECT)
+  - DOMAIN-SUFFIX,qchannel03.cn
+
+  # 已知恶意拦截 (REJECT)；wiki/life/live/site 用顶级域名比对语法，防误杀
+  - DOMAIN-SUFFIX,wiki
+  - DOMAIN-SUFFIX,life
+  - DOMAIN-SUFFIX,live
+  - DOMAIN-SUFFIX,site
+  - DOMAIN-SUFFIX,fmm.io
+  - DOMAIN-SUFFIX,ipapi.co
+  - DOMAIN-SUFFIX,v21c.com
+
+  # 第三方跟踪拦截 (REJECT)
+  - DOMAIN-SUFFIX,ip.sb
+  - DOMAIN-SUFFIX,ip-api.com
+  - DOMAIN-SUFFIX,mum.alibabachengdun.com
+  - DOMAIN-SUFFIX,cdn.ynuf.aliapp.org
+  - DOMAIN-SUFFIX,audid-api.taobao.com
+  - DOMAIN-SUFFIX,geojs.io
+  - DOMAIN-SUFFIX,country.is
+  - DOMAIN-SUFFIX,ipquery.io
+  - DOMAIN-SUFFIX,ident.me
+  - DOMAIN-SUFFIX,bvmlt.top
+  - DOMAIN-SUFFIX,greylabeldelivery.com
+  - DOMAIN-SUFFIX,pa-cd.com
+  - DOMAIN-SUFFIX,sealine.youku.com
+  - DOMAIN-SUFFIX,juiced.exchange
+  - DOMAIN-SUFFIX,qz.run
+  - DOMAIN-SUFFIX,wl.jd.com
+  - DOMAIN-SUFFIX,fpconfig.net

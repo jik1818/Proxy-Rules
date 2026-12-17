@@ -1,0 +1,48 @@
+# Apple 直连规则 DIRECT（Clash 专用，classical yaml；与 Loon 版内容同步）
+payload:
+
+  # Apple 直连 (DIRECT)
+  - DOMAIN-SUFFIX,captive.apple.com
+  - DOMAIN-SUFFIX,invalid
+  - DOMAIN-SUFFIX,ocsp2.apple.com.w.cdngslb.com
+
+  # Apple 节点/验证直连 (大陆 CDN 与定位) (DIRECT)
+  - DOMAIN-KEYWORD,cn-ssl
+  - DOMAIN-KEYWORD,cn1-ssl
+  - DOMAIN-KEYWORD,cn2-ssl
+  - DOMAIN-KEYWORD,cn3-ssl
+  - DOMAIN-KEYWORD,cn4-ssl
+  - DOMAIN-KEYWORD,loc-cn
+  - DOMAIN-KEYWORD,-cn.ls
+  - DOMAIN-KEYWORD,cdn-cn
+  - DOMAIN-KEYWORD,cn.apple.com
+  - DOMAIN-SUFFIX,gsp85-cn-ssl.ls.apple.com
+  - DOMAIN-SUFFIX,gspe19-cn-ssl.ls.apple.com
+  - DOMAIN-SUFFIX,gspe19-2-cn-ssl.ls.apple.com
+  - DOMAIN-SUFFIX,gspe11-2-cn-ssl.ls.apple.com
+  - DOMAIN-SUFFIX,gspe12-cn-ssl.ls.apple.com
+  - DOMAIN-SUFFIX,gspe85-cn-ssl.ls.apple.com
+  - DOMAIN-SUFFIX,gsi39-cn-ssl.ls.apple.com
+  - DOMAIN-SUFFIX,gsi4-cn2-ssl.ls.apple.com
+
+  # Apple APNs 通知服务 (31-50 DIRECT，全球 CDN，本地解析决定节点)
+  - DOMAIN-SUFFIX,31-courier2.push.apple.com
+  - DOMAIN-SUFFIX,32-courier2.push.apple.com
+  - DOMAIN-SUFFIX,33-courier2.push.apple.com
+  - DOMAIN-SUFFIX,34-courier2.push.apple.com
+  - DOMAIN-SUFFIX,35-courier2.push.apple.com
+  - DOMAIN-SUFFIX,36-courier2.push.apple.com
+  - DOMAIN-SUFFIX,37-courier2.push.apple.com
+  - DOMAIN-SUFFIX,38-courier2.push.apple.com
+  - DOMAIN-SUFFIX,39-courier2.push.apple.com
+  - DOMAIN-SUFFIX,40-courier2.push.apple.com
+  - DOMAIN-SUFFIX,41-courier2.push.apple.com
+  - DOMAIN-SUFFIX,42-courier2.push.apple.com
+  - DOMAIN-SUFFIX,43-courier2.push.apple.com
+  - DOMAIN-SUFFIX,44-courier2.push.apple.com
+  - DOMAIN-SUFFIX,45-courier2.push.apple.com
+  - DOMAIN-SUFFIX,46-courier2.push.apple.com
+  - DOMAIN-SUFFIX,47-courier2.push.apple.com
+  - DOMAIN-SUFFIX,48-courier2.push.apple.com
+  - DOMAIN-SUFFIX,49-courier2.push.apple.com
+  - DOMAIN-SUFFIX,50-courier2.push.apple.com
