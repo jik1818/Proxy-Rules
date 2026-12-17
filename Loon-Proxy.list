@@ -132,3 +132,13 @@ DOMAIN-SUFFIX,returnyoutubedislikeapi.com
 DOMAIN-SUFFIX,ipwho.is
 DOMAIN-SUFFIX,temuseller.kdns.fr
 
+# Telegram 邊角域名（gfw 名單未收錄，2026-12-17 補）
+DOMAIN-SUFFIX,graph.org
+DOMAIN-SUFFIX,legra.ph
+DOMAIN-SUFFIX,telesco.pe
+DOMAIN-SUFFIX,telegram-cdn.org
+DOMAIN-SUFFIX,tg.dev
+DOMAIN-SUFFIX,contest.com
+DOMAIN-SUFFIX,stel.com
+DOMAIN-SUFFIX,comments.app
+DOMAIN-SUFFIX,quiz.directory
