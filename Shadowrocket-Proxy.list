@@ -1,4 +1,4 @@
-#====自定义代理规则 (Clash & Shadowrocket & Loon 共用)====（PROXY）
+#====自定义代理规则 (Shadowrocket 专用，与 Clash 版同步)====（PROXY）
 
 # Apple 代理（PROXY）
 DOMAIN-SUFFIX,apple.com
