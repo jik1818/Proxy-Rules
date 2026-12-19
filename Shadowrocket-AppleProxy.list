@@ -1,4 +1,4 @@
-#====优先代理规则 (Clash & Shadowrocket & Loon 共用)====（PROXY）
+#====优先代理规则 (Shadowrocket 专用，与 Clash 版同步)====（PROXY）
 
 # Apple 核心服务 遥测 诊断 （PROXY）
 DOMAIN-SUFFIX,smoot.apple.com
