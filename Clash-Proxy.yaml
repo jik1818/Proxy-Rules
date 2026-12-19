@@ -131,6 +131,9 @@ payload:
   - DOMAIN-KEYWORD,proton
   - DOMAIN-KEYWORD,adguard
   - DOMAIN-KEYWORD,manus
+    - DOMAIN-KEYWORD,facebook
+    - DOMAIN-KEYWORD,muse
+    - DOMAIN-KEYWORD,meta
   - DOMAIN-SUFFIX,cloudshell.dev
   - DOMAIN-SUFFIX,adtidy.org
   - DOMAIN-SUFFIX,emailimagecdnuyi.com
