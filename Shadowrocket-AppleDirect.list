@@ -1,4 +1,4 @@
-#====直连规则 (Clash & Shadowrocket & Loon 共用)====（DIRECT）
+#====直连规则 (Shadowrocket 专用，与 Clash 版同步)====（DIRECT）
 
 # Apple 直连 （DIRECT）
 DOMAIN-SUFFIX,captive.apple.com
