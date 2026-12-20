@@ -19,7 +19,7 @@ jobs:
           for pair in "microsoft:Microsoft" "oracle:Oracle" "amazon:Amazon"; do
             src="${pair%%:*}"
             name="${pair##*:}"
-            out="Shadowrocket-${name}.list"
+            out="Shadowrocket/Shadowrocket-${name}.list"
             curl -fsSL "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/${src}.list" -o /tmp/src.list
             {
               echo "# ${name} (PROXY) - converted from MetaCubeX/meta-rules-dat geosite/${src}, synced weekly"
@@ -34,7 +34,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add Shadowrocket-Microsoft.list Shadowrocket-Oracle.list Shadowrocket-Amazon.list
+          git add Shadowrocket/Shadowrocket-Microsoft.list Shadowrocket/Shadowrocket-Oracle.list Shadowrocket/Shadowrocket-Amazon.list
           if git diff --cached --quiet; then
             echo "No changes"
           else
