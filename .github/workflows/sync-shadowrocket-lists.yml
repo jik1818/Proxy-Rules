@@ -1,0 +1,43 @@
+name: Sync Shadowrocket lists from MetaCubeX
+
+on:
+  schedule:
+    - cron: '0 1 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Convert MetaCubeX geosite lists to Shadowrocket format
+        run: |
+          set -e
+          for pair in "microsoft:Microsoft" "onedrive:OneDrive" "oracle:Oracle" "amazon:Amazon"; do
+            src="${pair%%:*}"
+            name="${pair##*:}"
+            out="Shadowrocket-${name}.list"
+            curl -fsSL "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/${src}.list" -o /tmp/src.list
+            {
+              echo "# ${name} (PROXY) - converted from MetaCubeX/meta-rules-dat geosite/${src}, synced weekly"
+              awk 'NF {
+                if ($0 ~ /^\+\./) { sub(/^\+\./, ""); print "DOMAIN-SUFFIX," $0 }
+                else { print "DOMAIN," $0 }
+              }' /tmp/src.list
+            } > "$out"
+            echo "$out: $(grep -c '^DOMAIN' "$out") rules"
+          done
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add Shadowrocket-Microsoft.list Shadowrocket-OneDrive.list Shadowrocket-Oracle.list Shadowrocket-Amazon.list
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "Sync Shadowrocket lists from MetaCubeX"
+            git push
+          fi
