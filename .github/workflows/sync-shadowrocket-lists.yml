@@ -16,7 +16,7 @@ jobs:
       - name: Convert MetaCubeX geosite lists to Shadowrocket format
         run: |
           set -e
-          for pair in "microsoft:Microsoft" "onedrive:OneDrive" "oracle:Oracle" "amazon:Amazon"; do
+          for pair in "microsoft:Microsoft" "oracle:Oracle" "amazon:Amazon"; do
             src="${pair%%:*}"
             name="${pair##*:}"
             out="Shadowrocket-${name}.list"
@@ -34,7 +34,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add Shadowrocket-Microsoft.list Shadowrocket-OneDrive.list Shadowrocket-Oracle.list Shadowrocket-Amazon.list
+          git add Shadowrocket-Microsoft.list Shadowrocket-Oracle.list Shadowrocket-Amazon.list
           if git diff --cached --quiet; then
             echo "No changes"
           else
