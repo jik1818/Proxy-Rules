@@ -2,7 +2,7 @@ name: Sync Shadowrocket lists from MetaCubeX
 
 on:
   schedule:
-    - cron: '0 1 * * 1'
+    - cron: '0 1 * * *'
   workflow_dispatch:
 
 permissions:
@@ -22,7 +22,7 @@ jobs:
             out="Shadowrocket/Shadowrocket-${name}.list"
             curl -fsSL "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/${src}.list" -o /tmp/src.list
             {
-              echo "# ${name} (PROXY) - converted from MetaCubeX/meta-rules-dat geosite/${src}, synced weekly"
+              echo "# ${name} (PROXY) - converted from MetaCubeX/meta-rules-dat geosite/${src}, synced daily"
               awk 'NF {
                 if ($0 ~ /^\+\./) { sub(/^\+\./, ""); print "DOMAIN-SUFFIX," $0 }
                 else { print "DOMAIN," $0 }
